@@ -31,11 +31,16 @@ nextConfig.rewrites = async () => {
     process.env.NEXT_PUBLIC_API_URL ??
     "http://localhost:4000"
   ).replace(/\/+$/, "");
-  return [
-    { source: "/mcp", destination: `${apiOrigin}/mcp` },
-    { source: "/mcp/:path*", destination: `${apiOrigin}/mcp/:path*` },
-    { source: "/api/eval/:path*", destination: `${apiOrigin}/api/eval/:path*` },
-  ];
+  return {
+    beforeFiles: [],
+    afterFiles: [
+      { source: "/mcp", destination: `${apiOrigin}/mcp` },
+      { source: "/mcp/:path*", destination: `${apiOrigin}/mcp/:path*` },
+    ],
+    fallback: [
+      { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
+    ],
+  };
 };
 
 export default nextConfig;
