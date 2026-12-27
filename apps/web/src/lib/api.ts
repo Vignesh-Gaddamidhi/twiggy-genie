@@ -937,3 +937,93 @@ export const adminApi = {
     });
   },
 };
+
+export type PaymentMethodId =
+  | "upi_qr"
+  | "phonepe"
+  | "gpay"
+  | "paytm"
+  | "navi"
+  | "upi_id"
+  | "netbanking"
+  | "card"
+  | "cod";
+
+export interface PaymentConfigResponse {
+  gatewayMode: "razorpay" | "direct_upi";
+  razorpayEnabled: boolean;
+  razorpayKeyId: string | null;
+  directUpiConfigured: boolean;
+  merchantName: string;
+  merchantUpiId: string | null;
+  merchantPhoneMasked: string | null;
+  supportedMethods: Array<{ id: PaymentMethodId; label: string; instant: boolean }>;
+  popularBanks: Array<{ code: string; name: string }>;
+}
+
+export interface PaymentSessionResponse {
+  sessionId: string;
+  mode: "razorpay" | "direct_upi";
+  method: PaymentMethodId;
+  amountInr: number;
+  amountPaise: number;
+  currency: "INR";
+  merchantName: string;
+  merchantUpiId: string | null;
+  txnRef: string;
+  upiUri: string | null;
+  deepLinks: {
+    generic: string | null;
+    phonepe: string | null;
+    gpay: string | null;
+    paytm: string | null;
+    navi: string | null;
+  };
+  razorpay: {
+    keyId: string;
+    orderId: string;
+    amountPaise: number;
+    currency: "INR";
+    name: string;
+    description: string;
+  } | null;
+  expiresAt: string;
+}
+
+export interface PaymentVerifyResponse {
+  verified: boolean;
+  verificationType: "razorpay_hmac_sha256" | "direct_upi_utr" | "cod_confirmed";
+  sessionId: string;
+  paymentReference: string;
+  method: PaymentMethodId;
+  amountInr: number;
+  verifiedAt: string;
+}
+
+export const paymentsApi = {
+  getConfig() {
+    return apiFetch<PaymentConfigResponse>("/api/payments/config", { method: "GET" });
+  },
+  createSession(payload: {
+    method: PaymentMethodId;
+    customerUpiId?: string;
+    bankCode?: string;
+  }) {
+    return apiFetch<PaymentSessionResponse>("/api/payments/create-session", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+  verify(payload: {
+    sessionId: string;
+    razorpayOrderId?: string;
+    razorpayPaymentId?: string;
+    razorpaySignature?: string;
+    utr?: string;
+  }) {
+    return apiFetch<PaymentVerifyResponse>("/api/payments/verify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+};

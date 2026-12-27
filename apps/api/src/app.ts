@@ -24,6 +24,7 @@ import { registerEvalTokenRoutes } from "./routes/evalToken";
 import { registerGenieRoutes } from "./routes/genie";
 import { registerGroupOrderRoutes } from "./routes/groupOrders";
 import { registerOrderRoutes } from "./routes/orders";
+import { registerPaymentRoutes } from "./routes/payments";
 import { registerPolicyRoutes } from "./routes/policy";
 import { registerPreferenceRoutes } from "./routes/preferences";
 import { registerProfileRoutes } from "./routes/profile";
@@ -140,6 +141,7 @@ export async function buildApiApp() {
   await registerDeliveryRoutes(app);
   await registerCartRoutes(app);
   await registerOrderRoutes(app);
+  await registerPaymentRoutes(app);
   await registerDocsRoutes(app);
 
   // Phase 06 (Step 6.1): Centralized Policy Engine Evaluation & Audit Trail

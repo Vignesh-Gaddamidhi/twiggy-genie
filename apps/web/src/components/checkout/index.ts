@@ -3,3 +3,4 @@ export * from "./CheckoutStepper";
 export * from "./DeliveryAddressSelector";
 export * from "./OrderSuccessCard";
 export * from "./CheckoutFlowShell";
+export * from "./RealtimePaymentPanel";

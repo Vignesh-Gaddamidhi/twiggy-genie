@@ -34,6 +34,7 @@ import { HighValueConfirmationModal } from "../safety/HighValueConfirmationModal
 import { CheckoutStepper } from "./CheckoutStepper";
 import { DeliveryAddressSelector } from "./DeliveryAddressSelector";
 import { OrderSuccessCard } from "./OrderSuccessCard";
+import { RealtimePaymentPanel } from "./RealtimePaymentPanel";
 import { resolveActiveCheckoutStage, verifyServerOrderPreview } from "./checkoutFlow";
 
 /**
@@ -469,6 +470,7 @@ export function CheckoutFlowShell() {
         toasts={toasts}
         onDismiss={(tid) => setToasts((prev) => prev.filter((x) => x.id !== tid))}
       />
+          {!placedOrder && <RealtimePaymentPanel />}
     </AppShell>
   );
 }
